@@ -3,7 +3,30 @@
 # Moduláris hatványozásra használhatod pow(a, k, m) hívást.
 
 def miller_rabin(prime_candidate: int, basis: list[int]) -> bool:
-    raise NotImplementedError
+    n = prime_candidate
+    if n < 2: return False
+    if n in (2,3): return True
+    if n % 2 == 0: return False
+
+    d = n - 1
+    s = 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    
+    for i in basis:
+        i %= n
+        if i == 0: continue
+
+        x = pow(i, d, n)
+        if x == 1 or x == n - 1: continue
+
+        for j in range(s - 1):
+            x = pow(x, 2, n)
+            if x == n - 1: break
+        else: 
+            return False
+    return True
 
 if __name__ == "__main__":
     primes = [97, 293, 487, 809, 983, 1609, 1787, 1987, 2671, 2939, 3169, 3319, 3917, 4229, 4349, 4639, 4663, 5483, 6007, 6691, 7151, 7477, 8291, 8429, 8929]
