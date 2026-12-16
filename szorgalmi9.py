@@ -15,7 +15,14 @@ print('Diszkrét modellek és alkalmazásai - Ciklikus kódok - szorgalmi felada
 # bitjeinek száma.
 # Nem használható: sympy.
 def crc_remainder(msg, g):
-    raise NotImplementedError
+    n = g.bit_length() - 1
+    remainder = msg << n
+
+    while remainder.bit_length() - 1 >= n:
+        shift = remainder.bit_length() - g.bit_length()
+        remainder ^= g << shift
+
+    return remainder
 
 
 # Do not modify this part!
