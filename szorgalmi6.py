@@ -13,7 +13,18 @@ print('Diszkrét modellek és alkalmazásai - Lineáris kódok - szorgalmi felad
 # listájaként. Érdekes, hogy a kapott kód mindig lineáris, pedig a
 # szabályban nincs szó összeadásról. Gondold végig, miért.
 def greedy_code(n, d):
-    raise NotImplementedError
+    code = []
+
+    for i in range(2**n):
+        word = format(i, f'0{n}b')
+
+        if all(
+            (i ^ int(c, 2)).bit_count() >= d
+            for c in code
+        ):
+            code.append(word)
+
+    return code
 
 
 # Do not modify this part!
