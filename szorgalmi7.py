@@ -12,7 +12,10 @@ import sympy
 # Ilyen például a {0000, 1100, 0011, 1111} kód G=[[1,1,0,0],[0,0,1,1]]
 # mátrixa. Gondold végig, miért páros ilyenkor minden kódszó súlya.
 def own_check_matrix(G):
-    raise NotImplementedError
+    if G.rows == 1 and G.cols != 2:
+        return False
+
+    return all(x % 2 == 0 for x in G * G.T)
 
 
 # Do not modify this part!
