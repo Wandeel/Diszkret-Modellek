@@ -17,7 +17,32 @@ import sympy
 # Nem használható: sympy.gcd, sympy.gcd_list, sympy.gcdex, sympy.half_gcdex,
 # sympy.cofactors, sympy.lcm, sympy.subresultants, sympy.polys.galoistools.
 def poly_gcd(f, g, p):
-    raise NotImplementedError
+    def trim(a):
+        """A vezető nullák eltávolítása."""
+        while len(a) > 1 and a[-1] % p == 0:
+            a.pop()
+        return a
+
+    def remainder(a, b):
+        """Polinomos maradékos osztás Z_p felett."""
+        a = trim([x % p for x in a])
+        b = trim([x % p for x in b])
+        inv = pow(b[-1], -1, p)
+
+        while len(a) >= len(b) and not (len(a) == 1 and a[0] == 0):
+            coeff = a[-1] * inv % p
+            shift = len(a) - len(b)
+            for i in range(len(b)):
+                a[i + shift] = (a[i + shift] - coeff * b[i]) % p
+            trim(a)
+        return a
+
+    a = trim([x % p for x in f])
+    b = trim([x % p for x in g])
+    while not (len(b) == 1 and b[0] == 0):
+        a, b = b, remainder(a, b)
+    inv = pow(a[-1], -1, p)
+    return [(x * inv) % p for x in a]
 
 
 # Do not modify this part!
